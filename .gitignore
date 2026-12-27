@@ -1,0 +1,16 @@
+# Dependencies & build output
+node_modules/
+dist/
+build/
+
+# Secrets & local config
+.env
+*.local
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Exceptions (note: cannot re-include files inside an ignored directory)
+!important.log
