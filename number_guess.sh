@@ -1,22 +1,24 @@
 #!/bin/bash
 # Random Number Guess Game
+
 PSQL="psql --username=freecodecamp --dbname=number_guess -t --no-align -c"
 RANDOM_NUM=$(( RANDOM % 1000 + 1 ))
 GAME_LOGIC() {
-  GUESS_NUM=0
   COUNT_GUESS=0
-  while [[ $GUESS_NUM -ne $RANDOM_NUM ]]
+  while true
   do
     (( COUNT_GUESS++ ))
     read GUESS_NUM
 
     if [[ $GUESS_NUM =~ ^[0-9]+$ ]]
+    then
+      if [[ $GUESS_NUM -eq $RANDOM_NUM ]]
       then
-      if [[ $GUESS_NUM -gt $RANDOM_NUM ]]
+        break
+      elif [[ $GUESS_NUM -gt $RANDOM_NUM ]]
       then
         echo "It's lower than that, guess again:"
-      elif [[ $GUESS_NUM -lt $RANDOM_NUM ]]
-      then
+      else
         echo "It's higher than that, guess again:"
       fi
     else
@@ -37,7 +39,7 @@ if [[ $CHECK == 't' ]]
 then
   NUM_OF_GAMES=$($PSQL "SELECT games_played FROM user_info WHERE username='$USERNAME'")
   BEST_GAME=$($PSQL "SELECT best_game FROM user_info WHERE username='$USERNAME'")
-  echo -e "\nWelcome, $USERNAME! You have played $NUM_OF_GAMES games, and your best game took $BEST_GAME guesses."
+  echo -e "\nWelcome back, $USERNAME! You have played $NUM_OF_GAMES games, and your best game took $BEST_GAME guesses."
 
   echo -e "\nGuess the secret number between 1 and 1000:"
   GAME_LOGIC
@@ -51,4 +53,3 @@ else
 
   INSERT_INFO=$($PSQL "INSERT INTO user_info(username, games_played, best_game) VALUES('$USERNAME', 1, $COUNT_GUESS)")
 fi
-
