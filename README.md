@@ -26,6 +26,7 @@ The application uses the `number_guess` database and queries the following field
 
 | Column | Description |
 | --- | --- |
+| `player_id`| Auto-generate player's ID |
 | `username` | Player's username |
 | `games_played` | Total number of completed games |
 | `best_game` | Fewest guesses taken to win a game |
